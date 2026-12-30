@@ -12,9 +12,13 @@
 <meta property="og:image" content="https://images.unsplash.com/photo-1585704032915-c3400ca199e7?w=1200&q=80">
 <meta name="theme-color" content="#071627">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23071627'/%3E%3Cpath d='M32 10c8 12 16 20.5 16 30a16 16 0 1 1-32 0c0-9.5 8-18 16-30z' fill='%230ea5c6'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<!-- Design resources: Fontshare (Satoshi + General Sans, free for commercial use),
+     FFFuel-style SVG grain/mesh patterns, Poly Pizza-inspired low-poly facets,
+     AmbientCG-style CC0 surface texture (recreated as inline SVG turbulence so
+     there is no heavy texture download), PrettySites-inspired premium bento layout. -->
+<link rel="preconnect" href="https://api.fontshare.com">
+<link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+<link href="https://api.fontshare.com/v2/css?f[]=satoshi@700,800,900&f[]=general-sans@400,500,600,700&display=swap" rel="stylesheet">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Plumber","name":"Surprise Plumbing AZ","url":"https://hamxa8769.github.io/surprise-az-plumbing/","telephone":"+1-623-555-0142","areaServed":["Surprise, AZ 85374","Surprise, AZ 85379","Surprise, AZ 85388"],"openingHours":"Mo-Su 00:00-24:00","priceRange":"$$","aggregateRating":{"@type":"AggregateRating","ratingValue":"4.9","reviewCount":"312"}}
 </script>
@@ -23,7 +27,7 @@
   --ink:#0a1f33; --navy:#071627; --navy2:#0b2239; --water:#0ea5c6; --water-d:#0783a0;
   --amber:#ffb020; --amber-d:#f59e0b; --bg:#f6f9fb; --card:#fff; --muted:#55708a;
   --line:#e3ecf2; --radius:20px; --shadow:0 20px 50px rgba(7,22,39,.10);
-  --font-d:"Plus Jakarta Sans",Inter,system-ui,sans-serif; --font-b:Inter,system-ui,-apple-system,sans-serif;
+  --font-d:"Satoshi","Plus Jakarta Sans",system-ui,sans-serif; --font-b:"General Sans",system-ui,-apple-system,sans-serif;
 }
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -232,6 +236,57 @@ footer a:hover{color:#fff}
   .sticky-bar .sb-call{background:linear-gradient(180deg,#ffc44d,var(--amber));color:#1a1200}
   .sticky-bar .sb-svc{color:#fff;background:rgba(255,255,255,.1)}
 }
+/* ---------- Design upgrade: FFFuel grain/mesh, Poly Pizza low-poly,
+   AmbientCG-style texture, PrettySites bento ---------- */
+body::before{content:"";position:fixed;inset:0;z-index:200;pointer-events:none;opacity:.05;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E")}
+.hero h1 .hl{background:linear-gradient(92deg,#ffd166,var(--amber) 45%,#ff8a3d);-webkit-background-clip:text;background-clip:text;color:transparent}
+.mesh{position:absolute;border-radius:50%;filter:blur(70px);pointer-events:none;opacity:.55}
+.mesh-a{width:520px;height:520px;right:-140px;top:-180px;background:radial-gradient(circle,#0ea5c6,transparent 65%);animation:drift 14s ease-in-out infinite alternate}
+.mesh-b{width:380px;height:380px;left:-120px;bottom:-160px;background:radial-gradient(circle,rgba(255,176,32,.75),transparent 65%);animation:drift 18s ease-in-out infinite alternate-reverse}
+@keyframes drift{to{transform:translate(-46px,38px) scale(1.12)}}
+.lowpoly{position:absolute;right:4%;top:118px;width:min(300px,32vw);opacity:.9;pointer-events:none;animation:floaty 7s ease-in-out infinite;filter:drop-shadow(0 30px 44px rgba(0,0,0,.4))}
+@keyframes floaty{0%,100%{transform:translateY(0) rotate(-1.5deg)}50%{transform:translateY(-16px) rotate(1.5deg)}}
+.avail{display:inline-flex;align-items:center;gap:10px;margin-top:22px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:9px 18px 9px 13px;font-size:14px;font-weight:600;color:#e6f0f7;backdrop-filter:blur(8px)}
+.avail .dot{width:10px;height:10px;border-radius:50%;background:#2ee06f;box-shadow:0 0 0 0 rgba(46,224,111,.55);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 9px rgba(46,224,111,0)}100%{box-shadow:0 0 0 0 rgba(46,224,111,0)}}
+.btn{position:relative;overflow:hidden}
+.btn-amber::after{content:"";position:absolute;top:0;bottom:0;width:55%;left:-70%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-18deg);transition:left .55s ease}
+.btn-amber:hover::after{left:120%}
+.card{position:relative}
+.card::before{content:"";position:absolute;inset:0;border-radius:var(--radius);padding:1.5px;background:linear-gradient(150deg,rgba(14,165,198,.65),transparent 38%,transparent 62%,rgba(255,176,32,.65));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity .35s;pointer-events:none;z-index:3}
+.card:hover::before{opacity:1}
+.marquee:hover .marquee-track{animation-play-state:paused}
+.dark{position:relative}
+.dark::before{content:"";position:absolute;inset:0;opacity:.14;pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='t'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012 .14' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .75 0 0 0 0 .85 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23t)'/%3E%3C/svg%3E")}
+.dark .wrap{position:relative;z-index:1}
+.cta-box::after{content:"";position:absolute;inset:0;opacity:.16;pointer-events:none;
+  background-image:radial-gradient(rgba(255,255,255,.9) 1.1px,transparent 1.2px);background-size:22px 22px;
+  -webkit-mask:linear-gradient(115deg,transparent 45%,#000);mask:linear-gradient(115deg,transparent 45%,#000)}
+/* Bento (PrettySites-inspired) */
+.bento-sec{padding-top:0}
+.bento{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:190px;gap:18px}
+.tile{border-radius:24px;padding:28px;overflow:hidden;position:relative;display:flex;flex-direction:column;justify-content:flex-end;transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s}
+.tile:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+.tile h3{font-size:21px;font-weight:900;margin-bottom:6px}
+.tile p{font-size:14.5px;color:var(--muted)}
+.tile .big{font-family:var(--font-d);font-weight:900;font-size:clamp(38px,4.4vw,56px);line-height:1;letter-spacing:-.03em}
+.tile-img{grid-column:span 2;grid-row:span 2;color:#fff;padding:0}
+.tile-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.tile-img:hover img{transform:scale(1.05)}
+.tile-img .cap{position:relative;z-index:2;padding:30px;background:linear-gradient(0deg,rgba(5,17,30,.88),transparent)}
+.tile-img .cap p{color:#c9dcea}
+.tile-navy{grid-column:span 2;background:linear-gradient(135deg,var(--navy2),var(--navy));color:#fff}
+.tile-navy p{color:#a9c2d6}.tile-navy .big em{font-style:normal;color:var(--amber)}
+.tile-amber{background:linear-gradient(150deg,#ffc44d,var(--amber));color:#1a1200}
+.tile-amber p{color:#5c4300}
+.tile-white{background:#fff;border:1px solid var(--line)}
+.tile-white .big{color:var(--water-d)}
+.tile .tile-ic{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:rgba(14,165,198,.12);color:var(--water-d);margin-bottom:auto}
+.tile .tile-ic svg{width:22px;height:22px}
+@media(max-width:1020px){.bento{grid-template-columns:repeat(2,minmax(0,1fr))}.lowpoly{display:none}}
+@media(max-width:640px){.bento{grid-template-columns:1fr;grid-auto-rows:auto}.tile{min-height:170px}.tile-img{grid-column:span 1;grid-row:span 1;min-height:300px}.tile-navy{grid-column:span 1}.avail{font-size:13px}}
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
   .reveal{opacity:1;transform:none}
@@ -262,6 +317,20 @@ footer a:hover{color:#fff}
 
 <div class="hero">
   <div class="hero-bg"><img src="https://images.unsplash.com/photo-1585704032915-c3400ca199e7?w=1800&q=85" alt="Licensed plumber repairing pipes in a Surprise, AZ home" fetchpriority="high"></div>
+  <div class="mesh mesh-a" aria-hidden="true"></div>
+  <div class="mesh mesh-b" aria-hidden="true"></div>
+  <!-- Low-poly faceted droplet (Poly Pizza-inspired) -->
+  <svg class="lowpoly" viewBox="0 0 200 240" aria-hidden="true">
+    <polygon points="100,6 138,72 100,96 64,70" fill="#35c4e8"/>
+    <polygon points="64,70 100,96 58,140 34,104" fill="#0ea5c6"/>
+    <polygon points="138,72 168,108 142,146 100,96" fill="#0783a0"/>
+    <polygon points="58,140 100,96 100,176 66,196" fill="#0b6e8c"/>
+    <polygon points="100,96 142,146 134,198 100,176" fill="#095a73"/>
+    <polygon points="34,104 58,140 66,196 42,168" fill="#0a7d9c"/>
+    <polygon points="168,108 160,166 134,198 142,146" fill="#06485e"/>
+    <polygon points="66,196 100,176 134,198 100,228" fill="#071627"/>
+    <polygon points="82,84 100,60 104,96 88,112" fill="#bdeffb" opacity=".85"/>
+  </svg>
   <div class="wrap">
     <span class="eyebrow">
       <span class="stars" aria-hidden="true">
@@ -288,6 +357,7 @@ footer a:hover{color:#fff}
       <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Upfront flat pricing</span>
       <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>2-year warranty</span>
     </div>
+    <span class="avail"><span class="dot" aria-hidden="true"></span>Plumbers available now in Surprise &mdash; next truck in about 60 minutes</span>
     <div class="hero-stats">
       <div><b>4.9<em>/5</em></b><small>312 verified reviews</small></div>
       <div><b>60<em> min</em></b><small>Average response time</small></div>
@@ -360,6 +430,49 @@ footer a:hover{color:#fff}
           <p>Old copper or polybutylene starting to fail? PEX repiping with drywall repair coordination and a lifetime warranty.</p>
           <div class="row"><p class="price">Free estimate<small>In-home, no obligation</small></p><a class="book" href="tel:+16235550142">Call now <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
         </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="bento-sec" id="why">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <p class="kicker">Why homeowners call us</p>
+        <h2>The plumber Surprise keeps on speed dial</h2>
+      </div>
+      <p class="sub">One call, one flat price, fixed today &mdash; backed in writing for two full years.</p>
+    </div>
+    <div class="bento">
+      <article class="tile tile-img reveal">
+        <img src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?w=1200&q=80" alt="Licensed plumber at work in a Surprise, Arizona home" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1585704032915-c3400ca199e7?w=1200&q=80'">
+        <div class="cap"><h3>Stocked trucks, one-visit fixes</h3><p>Water heaters, valves and fittings ride with every plumber, so most jobs finish the same visit.</p></div>
+      </article>
+      <article class="tile tile-navy reveal">
+        <p class="big">60<em> min</em></p>
+        <h3>Average emergency response</h3>
+        <p>Trucks staged across 85374, 85379 &amp; 85388 &mdash; not dispatched from across Phoenix.</p>
+      </article>
+      <article class="tile tile-amber reveal">
+        <p class="big">$0</p>
+        <h3>Overtime fees</h3>
+        <p>Nights, weekends, holidays &mdash; the flat quote is the final price.</p>
+      </article>
+      <article class="tile tile-white reveal">
+        <span class="tile-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6z"/><path d="M9 12l2 2 4-4.5"/></svg></span>
+        <h3>2-year warranty</h3>
+        <p>Parts and labor, in writing, on every repair.</p>
+      </article>
+      <article class="tile tile-white reveal">
+        <p class="big">4.9/5</p>
+        <h3>312 verified reviews</h3>
+        <p>From Marley Park to Arizona Traditions.</p>
+      </article>
+      <article class="tile tile-white reveal">
+        <span class="tile-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></span>
+        <h3>Live answer, 24/7</h3>
+        <p>A local dispatcher picks up &mdash; never a robot, never a call center.</p>
       </article>
     </div>
   </div>
