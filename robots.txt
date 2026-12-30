@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://hamxa8769.github.io/surprise-az-plumbing/sitemap.xml
